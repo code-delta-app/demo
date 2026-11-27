@@ -96,3 +96,8 @@ def hours_remaining(age_hours: float, limit_hours: float = 72.0) -> float:
 def is_near_limit(age_hours: float, limit_hours: float = 72.0, warn_hours: float = 8.0) -> bool:
     """True when a ticket is within warn_hours of its service limit and not yet past it."""
     return 0.0 < hours_remaining(age_hours, limit_hours) <= warn_hours
+
+
+def limit_used(age_hours: float, limit_hours: float = 72.0) -> float:
+    """Share of the service limit already used, from 0.0 to 1.0 (1.0 once breached)."""
+    return min(1.0, max(0.0, age_hours / limit_hours)) if limit_hours > 0 else 1.0
